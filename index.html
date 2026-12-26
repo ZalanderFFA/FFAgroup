@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -91,13 +92,96 @@
       *, *::before { animation: none !important; transition: none !important; }
     }
     .emblem img, footer img { filter: url(#textonly); border-radius: 0; mix-blend-mode: normal; border: 0; clip-path: inset(6%); }
-  .mission { max-width: 660px; margin: 44px auto 0; padding: 0 20px; color: var(--muted); font-size: 16px; line-height: 1.9; }
+    .mission { max-width: 660px; margin: 44px auto 0; padding: 0 20px; color: var(--muted); font-size: 16px; line-height: 1.9; }
     .mission h2 { color: #e5383b; font: 700 clamp(24px, 5vw, 34px)/1.4 "Reem Kufi", sans-serif; }
     .mission .motto { color: #e5383b; font: 700 22px/1.6 "Reem Kufi", sans-serif; margin-top: 32px; }
+
+    /* opening scene: swords clash, then the screen opens */
+    #intro { position: fixed; inset: 0; z-index: 20; display: grid; place-content: center; gap: 8px; padding: 16px; cursor: pointer;
+      background: radial-gradient(circle, #2a0a0b, #030303 70%); animation: open .9s 3.8s cubic-bezier(.7,0,.3,1) forwards; }
+    #intro svg { width: min(460px, 90vw); margin: auto; overflow: visible; animation: shake .35s 1s; }
+    #intro p { margin: 0; opacity: 0; animation: rise .8s forwards; }
+    #intro .motto-in { font-size: clamp(16px, 4vw, 24px); }
+    .sw { animation: strike 1s cubic-bezier(.6,0,1,.6) both; }
+    .sw.r { animation-name: strike-r; }
+    .flash { transform-origin: 200px 155px; opacity: 0; animation: flash .8s 1s ease-out; }
+    #embers { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 5; pointer-events: none; }
+
+    /* ending */
+    .slash { height: 3px; margin: 64px auto; width: min(620px, 86%); box-shadow: 0 0 18px #e5383b;
+      background: linear-gradient(90deg, transparent, #ff8a8e, #fff, #ff8a8e, transparent); }
+    .verse { max-width: 720px; margin: auto; padding: 0 20px; line-height: 1.8; }
+    .verse .ar { font-size: clamp(24px, 5vw, 38px); line-height: 2.1; animation: glow 2.5s ease-in-out infinite alternate; }
+    .desert { display: block; width: 100%; height: clamp(260px, 42vw, 460px); margin-top: 32px; }
+    .tw { animation: glow-star 2s ease-in-out infinite alternate; }
+    .reveal { transition: opacity 1s, transform 1s; }
+    .wait { opacity: 0; transform: translateY(40px); }
+    .slash.wait { transform: scaleX(.02); }
+
+    @keyframes strike { from { transform: translate(-320px, 220px); opacity: 0; } }
+    @keyframes strike-r { from { transform: translate(320px, 220px); opacity: 0; } }
+    @keyframes flash { from { opacity: 1; transform: scale(0); } to { opacity: 0; transform: scale(1.4); } }
+    @keyframes shake { 25% { transform: translate(-7px, 4px); } 50% { transform: translate(6px, -4px); } 75% { transform: translate(-3px, -2px); } }
+    @keyframes rise { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: none; } }
+    @keyframes open { from { clip-path: inset(0); } to { clip-path: inset(50% 0); visibility: hidden; } }
+    @keyframes glow { to { text-shadow: 0 0 22px #ff5a60; } }
+    @keyframes glow-star { to { opacity: .15; } }
+    @media (prefers-reduced-motion: reduce) { #intro, #embers { display: none; } }
+
+    /* aura */
+    .desert { height: max(340px, 45vw); }
+    .pulse { animation: pulse 2.5s ease-in-out infinite alternate; }
+    .rays { transform-origin: 400px 250px; animation: spin 40s linear infinite; }
+    .ring { transform-origin: 400px 250px; animation: ring 4.5s ease-out infinite; }
+    .blade { filter: drop-shadow(0 0 10px #ff2b34); }
+    @property --a { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+    .aura { position: relative; width: min(460px, 82%); margin: 72px auto; }
+    .aura::before { content: ""; position: absolute; inset: -20px; border-radius: 32px; filter: blur(30px);
+      background: conic-gradient(from var(--a), #ff2b34, #3b0708, #ff6b57, #3b0708, #ff2b34); animation: aura 4s linear infinite; }
+    footer .aura img { position: relative; width: 100%; max-width: none; border-radius: 16px; filter: none; clip-path: none;
+      mix-blend-mode: normal; box-shadow: 0 0 0 2px #ff5a60, 0 0 45px #c1272d; }
+    .speech { max-width: 620px; margin: 64px auto 0; padding: 0 20px; font-size: 17px; line-height: 1.9; }
+    .speech h2 { font-size: clamp(34px, 8vw, 64px); line-height: 1.4; margin: 0 0 20px; }
+    .speech h2 span { display: block; animation: glow 2.5s ease-in-out infinite alternate; }
+    .speech h2 span + span { animation-delay: 1.25s; }
+    .speech .ar { font-size: clamp(22px, 4.5vw, 32px); line-height: 2.2; }
+    @keyframes aura { to { --a: 360deg; } }
+    @keyframes pulse { to { opacity: .5; } }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @keyframes ring { from { transform: scale(.15); opacity: .9; } to { transform: scale(1.2); opacity: 0; } }
+
+    /* fighter: no box, edges melt into the page */
+    .aura::before { inset: 4%; border-radius: 50%; filter: blur(45px); opacity: .65; }
+    footer .aura img { box-shadow: none; border-radius: 0;
+      -webkit-mask-image: radial-gradient(ellipse closest-side, #000 55%, transparent 100%);
+      mask-image: radial-gradient(ellipse closest-side, #000 55%, transparent 100%); }
+
+    /* desert: sinks into the bottom of the footer */
+    .desert { margin-bottom: 0;
+      -webkit-mask-image: linear-gradient(transparent, #000 15%, #000 72%, transparent);
+      mask-image: linear-gradient(transparent, #000 15%, #000 72%, transparent); }
+
+    /* only the warrior: white turns see-through, the rest turns red */
+    .aura::before { display: none; }
+    footer .aura img { -webkit-mask-image: none; mask-image: none; filter: url(#nowhite) drop-shadow(0 0 20px #e5383b); }
   </style>
 </head>
 <body>
+  <div id="intro" aria-hidden="true">
+    <svg viewBox="0 0 400 300">
+      <radialGradient id="spark"><stop stop-color="#fff"/><stop offset=".2" stop-color="#ffb36b"/><stop offset="1" stop-color="#c1272d" stop-opacity="0"/></radialGradient>
+      <g class="sw"><use href="#saif" transform="translate(80 250) rotate(-35)"/></g>
+      <g class="sw r"><use href="#saif" transform="translate(400 0) scale(-1 1) translate(80 250) rotate(-35)"/></g>
+      <circle class="flash" cx="200" cy="155" r="150" fill="url(#spark)"/>
+    </svg>
+    <p class="kufi bismillah" style="animation-delay:1.4s" lang="ar" dir="rtl">بسم الله الرحمن الرحيم</p>
+    <p class="kufi motto-in" style="animation-delay:2.1s">One Ummah. One Deen. One Purpose.</p>
+  </div>
+  <canvas id="embers" aria-hidden="true"></canvas>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <filter id="nowhite" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feColorMatrix values=".25 .55 .1 0 .25  .06 .14 .02 0 .02  .06 .14 .02 0 .03  -3.33 -3.33 -3.33 0 9"/>
+    </filter>
     <filter id="textonly" x="0%" y="0%" width="100%" height="100%" primitiveUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
       <feOffset in="SourceGraphic" x="4" y="4" width="3" height="3" result="corner"/>
       <feTile in="corner" result="bg"/>
@@ -156,7 +240,29 @@
       <p>We stand for Islamic values, truth, knowledge, and justice. We reject hatred, racism, oppression, and blind ideological loyalty.</p>
       <p class="motto">One Ummah. One Deen. One Purpose.</p>
     </div>
-    <div class="floor" aria-hidden="true"></div>
+    <div class="slash"></div>
+    <div class="verse">
+      <p class="kufi ar" lang="ar" dir="rtl">وَالَّذِينَ جَاهَدُوا فِينَا لَنَهْدِيَنَّهُمْ سُبُلَنَا ۚ وَإِنَّ اللَّهَ لَمَعَ الْمُحْسِنِينَ</p>
+      <p>“Those who strive for Our sake, We will surely guide them to Our ways. And Allah is truly with those who do good.”<br><strong>Qur’an 29:69</strong></p>
+    </div>
+    <div class="speech">
+      <h2 class="kufi"><span>Their sacrifice brought you here.</span></h2>
+      <p>Sumayyah was the first martyr of Islam, killed for her faith without lifting a weapon. Bilal lay under a heavy rock on burning sand and still said “Ahad, Ahad”: One, One.</p>
+      <p><strong>They held on so this faith could reach you. Now carry it: learn it, live it with good character and share it with mercy.</strong></p>
+    </div>
+    <svg class="desert" viewBox="0 0 800 360" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <g fill="#ffe3c2"><circle class="tw" style="animation-delay:-0.00s" cx="5" cy="8" r="1.0"/><circle class="tw" style="animation-delay:-0.37s" cx="142" cy="61" r="1.6"/><circle class="tw" style="animation-delay:-0.74s" cx="279" cy="114" r="2.2"/><circle class="tw" style="animation-delay:-1.11s" cx="416" cy="167" r="1.0"/><circle class="tw" style="animation-delay:-1.48s" cx="553" cy="50" r="1.6"/><circle class="tw" style="animation-delay:-1.85s" cx="690" cy="103" r="2.2"/><circle class="tw" style="animation-delay:-2.22s" cx="37" cy="156" r="1.0"/><circle class="tw" style="animation-delay:-2.59s" cx="174" cy="39" r="1.6"/><circle class="tw" style="animation-delay:-2.96s" cx="311" cy="92" r="2.2"/><circle class="tw" style="animation-delay:-3.33s" cx="448" cy="145" r="1.0"/><circle class="tw" style="animation-delay:-3.70s" cx="585" cy="28" r="1.6"/><circle class="tw" style="animation-delay:-4.07s" cx="722" cy="81" r="2.2"/><circle class="tw" style="animation-delay:-4.44s" cx="69" cy="134" r="1.0"/><circle class="tw" style="animation-delay:-4.81s" cx="206" cy="17" r="1.6"/><circle class="tw" style="animation-delay:-5.18s" cx="343" cy="70" r="2.2"/><circle class="tw" style="animation-delay:-5.55s" cx="480" cy="123" r="1.0"/><circle class="tw" style="animation-delay:-5.92s" cx="617" cy="176" r="1.6"/><circle class="tw" style="animation-delay:-6.29s" cx="754" cy="59" r="2.2"/><circle class="tw" style="animation-delay:-6.66s" cx="101" cy="112" r="1.0"/><circle class="tw" style="animation-delay:-7.03s" cx="238" cy="165" r="1.6"/><circle class="tw" style="animation-delay:-7.40s" cx="375" cy="48" r="2.2"/><circle class="tw" style="animation-delay:-7.77s" cx="512" cy="101" r="1.0"/><circle class="tw" style="animation-delay:-8.14s" cx="649" cy="154" r="1.6"/><circle class="tw" style="animation-delay:-8.51s" cx="786" cy="37" r="2.2"/><circle class="tw" style="animation-delay:-8.88s" cx="133" cy="90" r="1.6"/><circle class="tw" style="animation-delay:-9.25s" cx="270" cy="143" r="1.6"/><circle class="tw" style="animation-delay:-9.62s" cx="407" cy="26" r="2.2"/><circle class="tw" style="animation-delay:-9.99s" cx="544" cy="79" r="1.0"/><circle class="tw" style="animation-delay:-10.36s" cx="681" cy="132" r="1.6"/><circle class="tw" style="animation-delay:-10.73s" cx="28" cy="15" r="2.2"/><circle class="tw" style="animation-delay:-11.10s" cx="165" cy="68" r="1.0"/><circle class="tw" style="animation-delay:-11.47s" cx="302" cy="121" r="1.6"/><circle class="tw" style="animation-delay:-11.84s" cx="439" cy="174" r="2.2"/><circle class="tw" style="animation-delay:-12.21s" cx="576" cy="57" r="1.0"/><circle class="tw" style="animation-delay:-12.58s" cx="713" cy="110" r="1.6"/><circle class="tw" style="animation-delay:-12.95s" cx="60" cy="163" r="2.2"/></g>
+      <path d="M520 45a55 55 0 1 0 40 70a44 44 0 1 1-40-70z" fill="#ffd9a8" style="filter:drop-shadow(0 0 14px #ffb36b)"/>
+      <radialGradient id="glowred" gradientUnits="userSpaceOnUse" cx="400" cy="250" r="260">
+        <stop stop-color="#ffb36b"/><stop offset=".25" stop-color="#e5383b"/><stop offset="1" stop-color="#c1272d" stop-opacity="0"/>
+      </radialGradient>
+      <circle class="pulse" cx="400" cy="250" r="260" fill="url(#glowred)"/>
+      <path class="rays" d="M400 250L669 231L669 269ZM400 250L651 350L634 384ZM400 250L583 449L553 472ZM400 250L478 508L442 517ZM400 250L358 517L322 508ZM400 250L247 472L217 449ZM400 250L166 384L149 350ZM400 250L131 269L131 231ZM400 250L149 150L165 116ZM400 250L217 51L247 28ZM400 250L322 -8L358 -17ZM400 250L442 -17L478 -8ZM400 250L553 28L583 51ZM400 250L634 116L651 150Z" fill="url(#glowred)"/>
+      <circle class="ring" style="animation-delay:-0.0s" cx="400" cy="250" r="200" fill="none" stroke="#ff5a60" stroke-width="2"/><circle class="ring" style="animation-delay:-1.5s" cx="400" cy="250" r="200" fill="none" stroke="#ff5a60" stroke-width="2"/><circle class="ring" style="animation-delay:-3.0s" cx="400" cy="250" r="200" fill="none" stroke="#ff5a60" stroke-width="2"/>
+      <path d="M0 250Q150 170 330 235T620 215T800 205V360H0Z" fill="#35100f"/>
+      <g class="blade"><use href="#saif" transform="translate(19 247) rotate(76) scale(0.2)"/><use href="#saif" transform="translate(216 212) rotate(107) scale(0.2)"/><use href="#saif" transform="translate(400 230) rotate(94) scale(0.2)"/><use href="#saif" transform="translate(584 254) rotate(81) scale(0.2)"/><use href="#saif" transform="translate(768 223) rotate(103) scale(0.2)"/><use href="#saif" transform="translate(146 212) rotate(81) scale(0.22)"/><use href="#saif" transform="translate(330 215) rotate(103) scale(0.22)"/><use href="#saif" transform="translate(527 246) rotate(85) scale(0.22)"/><use href="#saif" transform="translate(711 235) rotate(98) scale(0.22)"/><use href="#saif" transform="translate(273 202) rotate(98) scale(0.25)"/><use href="#saif" transform="translate(457 227) rotate(76) scale(0.25)"/><use href="#saif" transform="translate(641 237) rotate(107) scale(0.25)"/><use href="#saif" transform="translate(89 212) rotate(85) scale(0.25)"/><use href="#saif" transform="translate(181 187) rotate(94) scale(0.3)"/><use href="#saif" transform="translate(365 199) rotate(81) scale(0.3)"/><use href="#saif" transform="translate(549 226) rotate(103) scale(0.3)"/><use href="#saif" transform="translate(733 208) rotate(85) scale(0.3)"/><use href="#saif" transform="translate(238 176) rotate(76) scale(0.34)"/><use href="#saif" transform="translate(422 197) rotate(107) scale(0.34)"/><use href="#saif" transform="translate(54 200) rotate(98) scale(0.34)"/><use href="#saif" transform="translate(619 217) rotate(94) scale(0.34)"/><use href="#saif" transform="translate(124 162) rotate(103) scale(0.42)"/><use href="#saif" transform="translate(308 160) rotate(85) scale(0.42)"/><use href="#saif" transform="translate(492 189) rotate(98) scale(0.42)"/><use href="#saif" transform="translate(676 189) rotate(76) scale(0.42)"/></g>
+      <path d="M0 305Q190 235 420 285T800 265V360H0Z" fill="#100606" stroke="#9f2525" stroke-width="2"/>
+    </svg>
   </footer>
 
   <script>
@@ -170,6 +276,34 @@
         const rx = -y * 10 + Math.cos(t / 2300) * 3;
         items.forEach(el => el.style.transform = `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg)`);
         requestAnimationFrame(frame);
+      })();
+    }
+  </script>
+  <script>
+    const intro = document.getElementById('intro');
+    intro.onclick = () => intro.remove();
+    intro.addEventListener('animationend', e => { if (e.animationName === 'open') intro.remove(); });
+
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const io = new IntersectionObserver(list => list.forEach(e => e.isIntersecting && e.target.classList.remove('wait')), { threshold: .2 });
+      document.querySelectorAll('.mission > *, .slash, .verse, .aura, .speech').forEach(el => { el.classList.add('reveal', 'wait'); io.observe(el); });
+
+      const c = document.getElementById('embers'), g = c.getContext('2d');
+      const size = () => { c.width = innerWidth; c.height = innerHeight; };
+      size(); addEventListener('resize', size);
+      const sparks = Array.from({ length: 60 }, () => ({ x: Math.random(), y: Math.random(), r: Math.random() * 2 + .5, v: Math.random() * .0015 + .0005 }));
+      (function draw(t = 0) {
+        g.clearRect(0, 0, c.width, c.height);
+        sparks.forEach(p => {
+          p.y -= p.v;
+          if (p.y < 0) { p.y = 1; p.x = Math.random(); }
+          g.globalAlpha = p.y * .8;
+          g.fillStyle = p.r > 1.8 ? '#ffb36b' : '#e5383b';
+          g.beginPath();
+          g.arc(p.x * c.width + Math.sin(t / 900 + p.r * 9) * 12, p.y * c.height, p.r, 0, 7);
+          g.fill();
+        });
+        requestAnimationFrame(draw);
       })();
     }
   </script>
