@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#070707" />
+  <title>FFA | Faith, Knowledge &amp; Community</title>
+  <style>
+    @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Reem+Kufi:wght@600;700&display=swap");
+
+    :root {
+      color-scheme: dark; --bg: #070707; --red: #9f2525; --bright: #c1272d; --light: #e5383b; --muted: #b3a8a8;
+      --depth: 0 1px 0 #a81e22, 0 2px 0 #93191d, 0 3px 0 #7d1417, 0 4px 0 #671012, 0 5px 0 #510b0d, 0 6px 0 #3b0708, 0 14px 18px #000;
+      --star: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' fill='none' stroke='%23c1272d' stroke-width='1.5'%3E%3Cpath d='M25 25h30v30H25zM40 19l21 21-21 21-21-21zM0 40h19M61 40h19M40 0v19M40 61v19'/%3E%3C/svg%3E");
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; overflow-x: hidden; text-align: center; font-family: "Inter", sans-serif; color: #f2eeee;
+      background: radial-gradient(ellipse at 50% 0, #241010 0, transparent 60%), var(--bg);
+    }
+    body::before {
+      content: ""; position: fixed; inset: -80px; z-index: -1; opacity: .07;
+      background-image: var(--star); animation: drift 30s linear infinite;
+    }
+    main { width: min(960px, 92%); margin: auto; padding: 36px 0 90px; }
+    .kufi { font-family: "Reem Kufi", serif; font-weight: 700; color: var(--light); text-shadow: var(--depth); }
+
+    .bismillah { font-size: clamp(26px, 5vw, 42px); line-height: 2; margin: 0; }
+    .emblem { position: relative; margin: 0; }
+    .emblem img { display: block; position: relative; width: 100%; height: auto; mix-blend-mode: screen; }
+    .rosette {
+      position: absolute; z-index: -1; left: 50%; top: 50%; translate: -50% -50%;
+      width: min(660px, 100%); aspect-ratio: 1; opacity: .45; pointer-events: none;
+      fill: none; stroke: var(--bright); stroke-width: .7;
+      -webkit-mask-image: radial-gradient(circle, transparent 30%, #000 66%);
+      mask-image: radial-gradient(circle, transparent 30%, #000 66%);
+      animation: spin3d 60s linear infinite;
+    }
+
+    h1 { margin: 12px 0 24px; }
+    .warrior { display: block; width: min(500px, 96%); height: auto; margin: auto; overflow: visible; }
+    .glint { animation: glint 4s ease-in infinite; }
+    .intro { color: var(--muted); font-size: 17px; line-height: 1.8; max-width: 440px; margin: 0 auto 32px; }
+    strong { color: var(--bright); }
+    .button {
+      display: inline-block; padding: 17px 34px; border-radius: 6px; background: var(--red);
+      color: #fff; font-weight: 700; text-decoration: none; transition: transform .12s, box-shadow .12s;
+      box-shadow: 0 7px 0 #571212, 0 16px 24px #000;
+    }
+    .button:hover { transform: translateY(-3px); box-shadow: 0 10px 0 #571212, 0 22px 28px #000; }
+    .button:active { transform: translateY(6px); box-shadow: 0 1px 0 #571212, 0 6px 10px #000; }
+    .button:focus-visible { outline: 3px solid var(--bright); outline-offset: 6px; }
+
+    .shahada { font-size: clamp(36px, 8.5vw, 76px); line-height: 1.8; max-width: 760px; margin: 90px auto 40px; }
+    .shahada span { display: block; }
+
+    .dhikr { display: flex; flex-wrap: wrap; justify-content: center; gap: 24px; }
+    .dhikr span {
+      flex: 1 1 180px; max-width: 230px; padding: 16px; font-size: 28px; line-height: 2;
+      background: linear-gradient(#1c0c0c, #100d0c); border: 1px solid #c1272d66; border-radius: 8px;
+      box-shadow: 0 9px 0 #4d0b0d, 0 20px 26px #000;
+      transform: perspective(600px) rotateX(14deg); transition: transform .25s;
+    }
+    .dhikr span:hover { transform: perspective(600px) rotateX(0) translateY(-8px); }
+
+    footer { padding-top: 80px; border-top: 2px solid #c1272d66; background: linear-gradient(#0d0909, #170b0b); }
+    footer img { display: block; width: min(640px, 94%); height: auto; margin: auto; mix-blend-mode: screen; }
+    footer .name { margin: 24px 0 0; }
+    footer .warrior { width: min(680px, 96%); }
+    footer .led { color: var(--muted); font-size: 18px; margin: 8px 0 0; }
+    .floor {
+      height: 260px; overflow: hidden; position: relative; perspective: 300px;
+      -webkit-mask-image: linear-gradient(transparent 20%, #000); mask-image: linear-gradient(transparent 20%, #000);
+    }
+    .floor::before {
+      content: ""; position: absolute; left: -150%; right: -150%; top: -100%; bottom: 0; opacity: .6;
+      background-image: var(--star); transform-origin: bottom; transform: rotateX(65deg);
+      animation: walk 5s linear infinite;
+    }
+
+    .emblem img, footer img { max-width: 480px; margin: auto; border-radius: 12px; }
+
+    @keyframes glint { 0%, 55% { transform: translateX(0) skewX(-25deg); } 100% { transform: translateX(640px) skewX(-25deg); } }
+    @keyframes drift { to { transform: translate(80px, 80px); } }
+    @keyframes walk { to { background-position: 0 80px; } }
+    @keyframes spin3d {
+      from { transform: perspective(900px) rotateX(40deg) rotate(0deg); }
+      to { transform: perspective(900px) rotateX(40deg) rotate(360deg); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before { animation: none !important; transition: none !important; }
+    }
+    .emblem img, footer img { filter: url(#textonly); border-radius: 0; mix-blend-mode: normal; border: 0; clip-path: inset(6%); }
+  .mission { max-width: 660px; margin: 44px auto 0; padding: 0 20px; color: var(--muted); font-size: 16px; line-height: 1.9; }
+    .mission h2 { color: #e5383b; font: 700 clamp(24px, 5vw, 34px)/1.4 "Reem Kufi", sans-serif; }
+    .mission .motto { color: #e5383b; font: 700 22px/1.6 "Reem Kufi", sans-serif; margin-top: 32px; }
+  </style>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <filter id="textonly" x="0%" y="0%" width="100%" height="100%" primitiveUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feOffset in="SourceGraphic" x="4" y="4" width="3" height="3" result="corner"/>
+      <feTile in="corner" result="bg"/>
+      <feBlend in="SourceGraphic" in2="bg" mode="difference" result="diff"/>
+      <feColorMatrix in="diff" values="0 0 0 0 0.92  0 0 0 0 0.12  0 0 0 0 0.14  1.5 1.5 1.5 0 -0.35"/>
+    </filter>
+    <defs>
+      <linearGradient id="blood" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#ff5a60"/><stop offset=".5" stop-color="#c1272d"/><stop offset="1" stop-color="#5c0a0d"/>
+      </linearGradient>
+      <path id="letters" d="M20 53L42 65L106 65L130 45L116 91L62 91L62 115L90 115L110 103L96 139L62 139L62 175L38 211L36 85ZM140 53L162 65L226 65L250 45L236 91L182 91L182 115L210 115L230 103L216 139L182 139L182 175L158 211L156 85ZM328 39L376 175L392 211L356 183L346 153L310 153L300 183L264 211L280 175ZM328 93L340 129L316 129Z" fill-rule="evenodd"/>
+      <clipPath id="cut"><use href="#letters" clip-rule="evenodd"/></clipPath>
+      <g id="saif" stroke="#c1272d" stroke-width="2" fill="#2a0708">
+        <path d="M0-6Q180-10 300-34Q330-42 350-60Q345-20 300 0Q180 22 0 8Z"/>
+        <rect x="-8" y="-22" width="10" height="46" rx="4"/><rect x="-52" y="-5" width="44" height="11"/><circle cx="-56" cy="1" r="9"/>
+      </g>
+      <g id="ffa-art">
+        <use href="#saif" transform="translate(56 210) rotate(-19)"/>
+        <use href="#saif" transform="translate(412 0) scale(-1 1) translate(56 210) rotate(-19)"/>
+        <use href="#letters" y="10" fill="#2b0406" stroke="#000" stroke-width="8"/>
+        <use href="#letters" y="5" fill="#4d0b0d"/>
+        <use href="#letters" fill="url(#blood)" stroke="#ff8a8e" stroke-width="1.2"/>
+        <g clip-path="url(#cut)"><rect class="glint" x="-80" y="0" width="36" height="250" fill="#fff" opacity=".75"/></g>
+      </g>
+    </defs>
+  </svg>
+  <main>
+    <p class="kufi bismillah" lang="ar" dir="rtl">بسم الله الرحمن الرحيم</p>
+    <figure class="emblem">
+      <svg class="rosette" viewBox="-100 -100 200 200" aria-hidden="true">
+        <circle r="99"/><circle r="92"/><circle r="65"/>
+        <path id="sq" d="M-65-65H65V65H-65z"/>
+        <use href="#sq" transform="rotate(22.5)"/>
+        <use href="#sq" transform="rotate(45)"/>
+        <use href="#sq" transform="rotate(67.5)"/>
+      </svg>
+      <img data-tilt src="https://i.pinimg.com/1200x/19/ba/46/19ba466b14c17244fc36210304640c38.jpg" referrerpolicy="no-referrer" alt="FFA logo" />
+    </figure>
+
+    <h1><svg class="warrior" data-tilt viewBox="-10 0 432 250" role="img" aria-label="FFA"><use href="#ffa-art"/></svg></h1>
+    <p class="intro">Faith, knowledge and community, led by <strong>Zalander</strong>. Learn, ask and discuss with respect.</p>
+    <a class="button" href="https://discord.gg/tup4SccUPD" target="_blank" rel="noopener noreferrer">Join our Discord</a>
+
+    <p class="kufi shahada" data-tilt lang="ar" dir="rtl"><span>لا إله إلا الله</span><span>محمد رسول الله</span></p>
+    <div class="kufi dhikr" lang="ar" dir="rtl"><span>سبحان الله</span><span>الحمد لله</span><span>الله أكبر</span></div>
+  </main>
+
+  <footer>
+    <img data-tilt src="https://i.pinimg.com/1200x/19/ba/46/19ba466b14c17244fc36210304640c38.jpg" referrerpolicy="no-referrer" alt="FFA logo" />
+    <p class="name"><svg class="warrior" data-tilt viewBox="-10 0 432 250" role="img" aria-label="FFA"><use href="#ffa-art"/></svg></p>
+    <p class="led">Led by Zalander</p>
+    <div class="mission">
+      <h2>FFA — Fight For Allah</h2>
+      <p>FFA is an exclusively Muslim community built upon Tawhid, Islamic brotherhood, and the teachings of the Qur'an and Sunnah upon the understanding of the Salaf.</p>
+      <p>Our mission is to strengthen our Iman, seek beneficial knowledge, encourage righteousness, debunk misinformation and propaganda, and challenge harmful ideologies such as Nazism, Stalinism, and other forms of extremism through education, evidence, discussion, and reasoned debate.</p>
+      <p>We stand for Islamic values, truth, knowledge, and justice. We reject hatred, racism, oppression, and blind ideological loyalty.</p>
+      <p class="motto">One Ummah. One Deen. One Purpose.</p>
+    </div>
+    <div class="floor" aria-hidden="true"></div>
+  </footer>
+
+  <script>
+    // gentle 3D tilt: follows the mouse or finger and sways slowly, never flips the words
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const items = document.querySelectorAll('[data-tilt]');
+      let x = 0, y = 0;
+      addEventListener('pointermove', e => { x = e.clientX / innerWidth - .5; y = e.clientY / innerHeight - .5; });
+      (function frame(t = 0) {
+        const ry = x * 18 + Math.sin(t / 1800) * 8;
+        const rx = -y * 10 + Math.cos(t / 2300) * 3;
+        items.forEach(el => el.style.transform = `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg)`);
+        requestAnimationFrame(frame);
+      })();
+    }
+  </script>
+</body>
+</html>
